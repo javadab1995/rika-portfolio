@@ -35,6 +35,7 @@ export default function Footer({ locale }: HeaderProps) {
           <FooterColumn
             title={t.home.footer.company.title}
             links={t.home.footer.company.links}
+
           />
 
           <FooterColumn
@@ -51,6 +52,7 @@ export default function Footer({ locale }: HeaderProps) {
           <div>
             <h3 className="text-sm font-medium uppercase ">
               {t.home.footer.contact.title}
+             
             </h3>
 
             <div className="mt-6 space-y-3 text-sm leading-5 text-accent-light/80">
@@ -95,23 +97,18 @@ function FooterColumn({
   title: string;
   links: readonly {
     label: string;
-    
+    href?: string;
   }[];
 }) {
   return (
     <div>
-      <h3 className="text-sm font-medium uppercase tracking-widest">
-        {title}
-      </h3>
+      <h3 className="text-sm font-medium uppercase tracking-widest">{title}</h3>
 
       <ul className="mt-6 space-y-3">
         {links.map((link) => (
           <li key={link.label}>
-            <div
-              
-              className="text-sm text-accent-light/80 transition-colors hover:text-accent"
-            >
-              {link.label}
+            <div className="text-sm text-accent-light/80 transition-colors hover:text-accent">
+              <Link href={link.href || "/" }>{link.label}</Link>
             </div>
           </li>
         ))}

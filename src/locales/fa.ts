@@ -6,7 +6,7 @@ import {
   Home,
   Phone,
   Info,
-  FolderKanban,
+
   HardHat,
   IdCard,
 } from "lucide-react";
@@ -29,11 +29,7 @@ export const fa = {
       href: "/about",
       icon: Info,
     },
-    {
-      title: "پروژه‌ها",
-      href: "/projects",
-      icon: FolderKanban,
-    },
+
     {
       title: "خدمات",
       href: "/services",
@@ -41,7 +37,7 @@ export const fa = {
     },
     {
       title: "مدارک و افتخارات",
-      href: "/Credentials",
+      href: "/credentials",
       icon: IdCard,
     },
   ],
@@ -51,7 +47,7 @@ export const fa = {
     title: "ساختن آینده، با مهندسی دقیق",
     description:
       "طراحی، اجرا و مدیریت پروژه‌های عمرانی \nبا تمرکز بر کیفیت،\n دقت و نگاه حرفه‌ای.",
-    primaryCta: "مشاهده پروژه‌ها",
+    primaryCta: "مشاهده خدمات",
     secondaryCta: "تماس با من",
   },
 
@@ -126,10 +122,34 @@ export const fa = {
   },
 
   stats: [
-    { value: "۵۰+", label: "پروژه‌ها" },
-    { value: "۱۰+", label: "سال فعالیت" },
-    { value: "۵+", label: "شهرها" },
-    { value: "۳۵+", label: "مشتریان" },
+    {
+      value: "کارشناسی ارشد مهندسی عمران",
+      label: "گرایش سازه",
+      image:
+        "/images/hero/Registration-and-Unlisted-Subjects-of-Sahand-University-of-Technology-e1584363103231.png",
+    },
+    {
+      value: "کارشناس رسمی دادگستری",
+      label: "صلاحیت کارشناسی رسمی",
+      image: "/images/hero/dad.jpg",
+    },
+    {
+      value: "عضو سازمان نظام مهندسی ساختمان",
+
+      label: "عضویت حرفه‌ای",
+      image: "/images/hero/nezam.webp",
+    },
+    {
+      value: "کارمند رسمی وزارت کشور - کارشناس امور توسعه و عمران  ",
+      label: "مسئولیت اداری",
+      image: "/images/hero/vezarat.jpg",
+    },
+    {
+      value: "کارشناس دفتر فنی نهضت ملی مسکن",
+
+      label: "شهرستان مرند",
+      image: "/images/hero/nezam.webp",
+    },
   ],
 
   home: {
@@ -191,6 +211,7 @@ export const fa = {
         },
       ],
     },
+
     credentials: {
       eyebrow: "مدارک و افتخارات",
 
@@ -204,38 +225,41 @@ export const fa = {
       items: [
         {
           year: "۱۴۰۳",
-          type: "گواهینامه",
-          title: "گواهینامه حرفه‌ای مهندسی سازه",
-          issuer: "شورای بین‌المللی مهندسی",
-          description: "گواهینامه تخصصی در زمینه مهندسی و طراحی سازه.",
-          image: "/images/credentials/certification-01.jpg",
+          type: "پروانه",
+          title: "پروانه کارشناس رسمی دادگستری — راه و ساختمان",
+          issuer:
+            "قوه قضاییه — مرکز وکلا، کارشناسان رسمی و مشاوران خانواده قوه قضاییه",
+          description:
+            "پروانه کارشناسی رسمی دادگستری در رشته راه و ساختمان، استان آذربایجان شرقی.",
+          image: "/images/credentials/judiciary-expert-license.jpg",
         },
         {
-          year: "۱۴۰۲",
-          type: "افتخار",
-          title: "جایزه تعالی در مهندسی",
-          issuer: "انجمن جهانی مهندسی",
+          year: "۱۳۹۸",
+          type: "مدرک تحصیلی",
+          title: "کارشناسی ارشد مهندسی عمران — سازه",
+          issuer: "دانشگاه صنعتی سهند",
           description:
-            "تقدیر از دستاوردهای برجسته در اجرای پروژه‌های نوآورانه مهندسی.",
-          image: "/images/credentials/award-01.jpg",
+            "پایان تحصیلات در شهریور ۱۳۹۸؛ دانشنامه در آذر ۱۴۰۰ صادر شد.",
+          image: "/images/credentials/masters-degree-fa.jpg",
         },
         {
-          year: "۱۴۰۱",
-          type: "مدرک تخصصی",
-          title: "مدیریت پیشرفته پروژه",
-          issuer: "مؤسسه مدیریت مهندسی",
+          year: "۱۳۹۹",
+          type: "مقاله",
+          title:
+            "بررسی آزمایشگاهی کنترل فرسایش در پایین‌دست سرریزهای پلکانی با استفاده از ساختار میکروسیلیس و نانو مواد",
+          issuer: "نشریه مهندسی عمران امیرکبیر",
           description:
-            "مدرک حرفه‌ای با تمرکز بر مدیریت پروژه‌های پیچیده مهندسی.",
-          image: "/images/credentials/certification-02.jpg",
+            "مقاله‌ی نشریه، دوره ۵۲، شماره ۴، صفحات ۸۲۷ تا ۸۴۰، با همکاری امیر قادری، رسول دانشفراز و فروغ اشکان.",
+          image: "/images/credentials/amirkabir-journal-paper.jpg",
         },
         {
-          year: "۱۴۰۰",
-          type: "تقدیرنامه",
-          title: "دستاورد حرفه‌ای برجسته",
-          issuer: "انجمن ساخت‌وساز اروپا",
+          year: "۱۳۹۵",
+          type: "مدرک تحصیلی",
+          title: "کارشناسی مهندسی عمران",
+          issuer: "دانشگاه مراغه",
           description:
-            "تقدیر از عملکرد حرفه‌ای و موفقیت در اجرای پروژه‌های مهندسی.",
-          image: "/images/credentials/award-02.jpg",
+            "پایان تحصیلات در شهریور ۱۳۹۵؛ دانشنامه در آبان ۱۴۰۰ صادر شد.",
+          image: "/images/credentials/bachelors-degree-fa.jpg",
         },
       ],
     },
@@ -259,39 +283,39 @@ export const fa = {
       ],
     },
 
-    insights: {
-      eyebrow: "آخرین مطالب",
+    // insights: {
+    //   eyebrow: "آخرین مطالب",
 
-      title: "از مجله مهندسی",
+    //   title: "از مجله مهندسی",
 
-      viewAll: "مشاهده همه مطالب",
+    //   viewAll: "مشاهده همه مطالب",
 
-      readMore: "مطالعه مطلب",
+    //   readMore: "مطالعه مطلب",
 
-      items: [
-        {
-          date: "۲۲ اردیبهشت ۱۴۰۳",
+    //   items: [
+    //     {
+    //       date: "۲۲ اردیبهشت ۱۴۰۳",
 
-          title: "آینده طراحی پایدار",
+    //       title: "آینده طراحی پایدار",
 
-          image: "/images/blog/blog-1.jpg",
-        },
-        {
-          date: "۷ اردیبهشت ۱۴۰۳",
+    //       image: "/images/blog/blog-1.jpg",
+    //     },
+    //     {
+    //       date: "۷ اردیبهشت ۱۴۰۳",
 
-          title: "نوآوری‌ها در مهندسی سازه",
+    //       title: "نوآوری‌ها در مهندسی سازه",
 
-          image: "/images/blog/blog-2.jpg",
-        },
-        {
-          date: "۲۶ فروردین ۱۴۰۳",
+    //       image: "/images/blog/blog-2.jpg",
+    //     },
+    //     {
+    //       date: "۲۶ فروردین ۱۴۰۳",
 
-          title: "ساخت جوامعی مقاوم برای آینده",
+    //       title: "ساخت جوامعی مقاوم برای آینده",
 
-          image: "/images/blog/blog-3.jpg",
-        },
-      ],
-    },
+    //       image: "/images/blog/blog-3.jpg",
+    //     },
+    //   ],
+    // },
 
     cta: {
       title: "بیایید چیزی بزرگ بسازیم",
@@ -321,7 +345,7 @@ export const fa = {
 
     footer: {
       brand: {
-        name: "استراکچرا",
+        name: "مهندسی عمران",
 
         subtitle: "مشاور مهندسی عمران",
 
@@ -338,8 +362,8 @@ export const fa = {
             href: "/about",
           },
           {
-            label: "تماس یا ما",
-            href: "/team",
+            label: "تماس با ما",
+            href: "/contact",
           },
         ],
       },
@@ -381,7 +405,7 @@ export const fa = {
       contact: {
         title: "ارتباط با ما",
 
-        email: "hello@structura.com",
+        email: "Reza.zaerkabeh@gmail.com",
 
         phone: "+989144914796",
 
@@ -407,8 +431,8 @@ export const fa = {
       title: "اطلاعات تماس",
       email: {
         label: "ایمیل",
-        value: "hello@structura.com",
-        href: "mailto:hello@structura.com",
+        value: "Reza.zaerkabeh@gmail.com",
+        href: "mailto:Reza.zaerkabeh@gmail.com",
       },
       phone: {
         label: "شماره تماس",
@@ -427,18 +451,18 @@ export const fa = {
         "برای دنبال کردن فعالیت‌ها و ارتباط مستقیم، می‌توانید از شبکه‌های اجتماعی با من در ارتباط باشید.",
       instagram: {
         label: "اینستاگرام",
-        username: "@yourusername",
-        href: "https://instagram.com/yourusername",
+        username: "@reza.zaerkabeh",
+        href: "https://instagram.com/reza.zaerkabeh",
       },
       telegram: {
         label: "تلگرام",
-        username: "@yourusername",
-        href: "https://t.me/yourusername",
+        username: "@rezazaearkabeh",
+        href: "https://t.me/rezazaearkabeh",
       },
       whatsapp: {
         label: "واتساپ",
         username: "WhatsApp",
-        href: "https://wa.me/989144914796",
+        href: "https://wa.me/+989144914796",
       },
     },
 
@@ -458,178 +482,157 @@ export const fa = {
   about: {
     eyebrow: "درباره من",
     number: "01",
-
     title: "مهندسی با هدف.",
-
     description:
       "رویکرد من به مهندسی عمران بر پایه دقت، حل مسائل به‌صورت کاربردی و خلق سازه‌هایی است که برای ماندگاری طراحی شده‌اند.",
-
     imageAlt: "رضا زعفرکاهی، مهندس عمران",
-
     roleLabel: "حرفه",
     role: "مهندس عمران",
-
     locationLabel: "موقعیت",
     location: "مرند، ایران",
-
     link: "درباره من بیشتر بدانید",
-
-    stats: [
-      {
-        value: "+۸",
-        label: "سال تجربه",
-      },
-      {
-        value: "۲۴",
-        label: "پروژه",
-      },
-      {
-        value: "۱۲",
-        label: "همکاری",
-      },
-    ],
   },
 
-  projectsPage: {
-    eyebrow: "پروژه‌های منتخب",
+  // projectsPage: {
+  //   eyebrow: "پروژه‌های منتخب",
 
-    title: "پروژه‌ها",
+  //   title: "پروژه‌ها",
 
-    description:
-      "مجموعه‌ای از پروژه‌های مهندسی با تمرکز بر دقت، کارایی، اجرای عملی و عملکرد بلندمدت.",
+  //   description:
+  //     "مجموعه‌ای از پروژه‌های مهندسی با تمرکز بر دقت، کارایی، اجرای عملی و عملکرد بلندمدت.",
 
-    allProjects: "همه پروژه‌ها",
-    projectDetails: "جزئیات پروژه",
-    overview: "معرفی پروژه",
-    gallery: "گالری پروژه",
-    backToProjects: "بازگشت به پروژه‌ها",
-    nextProject: "پروژه بعدی",
+  //   allProjects: "همه پروژه‌ها",
+  //   projectDetails: "جزئیات پروژه",
+  //   overview: "معرفی پروژه",
+  //   gallery: "گالری پروژه",
+  //   backToProjects: "بازگشت به پروژه‌ها",
+  //   nextProject: "پروژه بعدی",
 
-    filters: {
-      all: "همه پروژه‌ها",
-      ministryOfInterior: "وزارت کشور",
-      judiciaryExperts: "مرکز کارشناسان رسمی قوه قضائیه",
-      postgraduate: "تحصیلات تکمیلی",
-      engineeringOrganization: "سازمان نظام مهندسی",
-    },
+  //   filters: {
+  //     all: "همه پروژه‌ها",
+  //     ministryOfInterior: "وزارت کشور",
+  //     judiciaryExperts: "مرکز کارشناسان رسمی قوه قضائیه",
+  //     postgraduate: "تحصیلات تکمیلی",
+  //     engineeringOrganization: "سازمان نظام مهندسی",
+  //   },
 
-    labels: {
-      year: "سال",
-      category: "دسته‌بندی",
-      location: "موقعیت",
-      client: "کارفرما",
-      scope: "حوزه فعالیت",
-      status: "وضعیت",
-      area: "مساحت",
-    },
+  //   labels: {
+  //     year: "سال",
+  //     category: "دسته‌بندی",
+  //     location: "موقعیت",
+  //     client: "کارفرما",
+  //     scope: "حوزه فعالیت",
+  //     status: "وضعیت",
+  //     area: "مساحت",
+  //   },
 
-    projects: [
-      {
-        slug: "crown-business-center",
+  //   projects: [
+  //     {
+  //       slug: "maskan-melli",
 
-        year: "۱۴۰۳",
+  //       year: "۱۴۰۳",
 
-        title: "مرکز تجاری کرون",
+  //       title: "مسکن ملی",
 
-        category: "تجاری",
+  //       category: "تجاری",
 
-        location: "لندن، انگلستان",
+  //       location: "آذربایجان شرقی، مرند",
 
-        client: "کارفرمای خصوصی",
+  //       client: "کارفرمای خصوصی",
 
-        scope: "طراحی و مهندسی سازه",
+  //       scope: "طراحی و مهندسی سازه",
 
-        status: "تکمیل شده",
+  //       status: "تکمیل شده",
 
-        area: "۴٬۲۰۰ متر مربع",
+  //       area: "۴٬۲۰۰ متر مربع",
 
-        description:
-          "یک مجموعه تجاری مدرن که با تمرکز بر کارایی سازه، انعطاف‌پذیری، دوام و عملکرد بلندمدت طراحی شده است.",
+  //       description:
+  //         "یک مجموعه تجاری مدرن که با تمرکز بر کارایی سازه، انعطاف‌پذیری، دوام و عملکرد بلندمدت طراحی شده است.",
 
-        overview:
-          "مرکز تجاری کرون به‌عنوان یک پروژه تجاری معاصر توسعه یافت که نیازمند ایجاد تعادل میان انعطاف‌پذیری معماری و عملکرد سازه‌ای بود. رویکرد مهندسی پروژه بر طراحی سیستمی کارآمد متمرکز بود که بتواند فضاهای داخلی باز و قابل تغییر را پشتیبانی کرده و در عین حال ایمنی، قابلیت اجرا و دوام بلندمدت سازه را تضمین کند.",
+  //       overview:
+  //         "مرکز تجاری کرون به‌عنوان یک پروژه تجاری معاصر توسعه یافت که نیازمند ایجاد تعادل میان انعطاف‌پذیری معماری و عملکرد سازه‌ای بود. رویکرد مهندسی پروژه بر طراحی سیستمی کارآمد متمرکز بود که بتواند فضاهای داخلی باز و قابل تغییر را پشتیبانی کرده و در عین حال ایمنی، قابلیت اجرا و دوام بلندمدت سازه را تضمین کند.",
 
-        image: "/images/projects/project-1.jpg",
+  //       image: "/images/projects/project-1.jpg",
 
-        gallery: [
-          "/images/projects/project-1.jpg",
-          "/images/projects/project-1-2.jpg",
-          "/images/projects/project-1-3.jpg",
-          "/images/projects/project-1-4.jpg",
-        ],
-      },
+  //       gallery: [
+  //         "/images/projects/project-1.jpg",
+  //         "/images/projects/project-1-2.jpg",
+  //         "/images/projects/project-1-3.jpg",
+  //         "/images/projects/project-1-4.jpg",
+  //       ],
+  //     },
 
-      {
-        slug: "harbor-bridge",
+  //     {
+  //       slug: "harbor-bridge",
 
-        year: "۱۴۰۲",
+  //       year: "۱۴۰۲",
 
-        title: "پل هاربر",
+  //       title: "پل هاربر",
 
-        category: "زیرساخت",
+  //       category: "زیرساخت",
 
-        location: "سیدنی، استرالیا",
+  //       location: "سیدنی، استرالیا",
 
-        client: "مجموعه توسعه زیرساخت",
+  //       client: "مجموعه توسعه زیرساخت",
 
-        scope: "طراحی و مهندسی سازه",
+  //       scope: "طراحی و مهندسی سازه",
 
-        status: "تکمیل شده",
+  //       status: "تکمیل شده",
 
-        area: "۶۸۰ متر",
+  //       area: "۶۸۰ متر",
 
-        description:
-          "یک پروژه زیرساختی با ترکیبی از دقت سازه‌ای و راهکارهای مهندسی مقاوم برای شرایط محیطی پیچیده.",
+  //       description:
+  //         "یک پروژه زیرساختی با ترکیبی از دقت سازه‌ای و راهکارهای مهندسی مقاوم برای شرایط محیطی پیچیده.",
 
-        overview:
-          "پل هاربر با توجه ویژه به قابلیت اطمینان سازه، مقاومت در برابر شرایط محیطی و عملکرد بلندمدت طراحی شد. فرایند مهندسی پروژه شامل هماهنگی دقیق میان نیازهای سازه‌ای، انتخاب مصالح و ملاحظات اجرایی بود.",
+  //       overview:
+  //         "پل هاربر با توجه ویژه به قابلیت اطمینان سازه، مقاومت در برابر شرایط محیطی و عملکرد بلندمدت طراحی شد. فرایند مهندسی پروژه شامل هماهنگی دقیق میان نیازهای سازه‌ای، انتخاب مصالح و ملاحظات اجرایی بود.",
 
-        image: "/images/projects/project-2.jpg",
+  //       image: "/images/projects/project-2.jpg",
 
-        gallery: [
-          "/images/projects/project-2.jpg",
-          "/images/projects/project-2-2.jpg",
-          "/images/projects/project-2-3.jpg",
-          "/images/projects/project-2-4.jpg",
-        ],
-      },
+  //       gallery: [
+  //         "/images/projects/project-2.jpg",
+  //         "/images/projects/project-2-2.jpg",
+  //         "/images/projects/project-2-3.jpg",
+  //         "/images/projects/project-2-4.jpg",
+  //       ],
+  //     },
 
-      {
-        slug: "nordic-office-tower",
+  //     {
+  //       slug: "nordic-office-tower",
 
-        year: "۱۴۰۳",
+  //       year: "۱۴۰۳",
 
-        title: "برج اداری نوردیک",
+  //       title: "برج اداری نوردیک",
 
-        category: "تجاری",
+  //       category: "تجاری",
 
-        location: "استکهلم، سوئد",
+  //       location: "استکهلم، سوئد",
 
-        client: "سرمایه‌گذار خصوصی",
+  //       client: "سرمایه‌گذار خصوصی",
 
-        scope: "مهندسی سازه",
+  //       scope: "مهندسی سازه",
 
-        status: "تکمیل شده",
+  //       status: "تکمیل شده",
 
-        area: "۱۲٬۵۰۰ متر مربع",
+  //       area: "۱۲٬۵۰۰ متر مربع",
 
-        description:
-          "یک برج اداری معاصر که با تمرکز بر عملکرد سازه، ایمنی، پایداری و اجرای بهینه طراحی شده است.",
+  //       description:
+  //         "یک برج اداری معاصر که با تمرکز بر عملکرد سازه، ایمنی، پایداری و اجرای بهینه طراحی شده است.",
 
-        overview:
-          "برج اداری نوردیک نیازمند رویکردی سازه‌ای بود که بتواند یک ساختمان تجاری چندطبقه را پشتیبانی کرده و در عین حال انعطاف‌پذیری معماری را حفظ کند. راهکار نهایی بر توزیع بهینه بار، امکان‌پذیری اجرا و عملکرد بلندمدت ساختمان متمرکز بود.",
+  //       overview:
+  //         "برج اداری نوردیک نیازمند رویکردی سازه‌ای بود که بتواند یک ساختمان تجاری چندطبقه را پشتیبانی کرده و در عین حال انعطاف‌پذیری معماری را حفظ کند. راهکار نهایی بر توزیع بهینه بار، امکان‌پذیری اجرا و عملکرد بلندمدت ساختمان متمرکز بود.",
 
-        image: "/images/projects/project-3.jpg",
+  //       image: "/images/projects/project-3.jpg",
 
-        gallery: [
-          "/images/projects/project-3.jpg",
-          "/images/projects/project-3-2.jpg",
-          "/images/projects/project-3-3.jpg",
-          "/images/projects/project-3-4.jpg",
-        ],
-      },
-    ],
-  },
+  //       gallery: [
+  //         "/images/projects/project-3.jpg",
+  //         "/images/projects/project-3-2.jpg",
+  //         "/images/projects/project-3-3.jpg",
+  //         "/images/projects/project-3-4.jpg",
+  //       ],
+  //     },
+  //   ],
+  // },
   servicesPage: {
     eyebrow: "حوزه فعالیت",
 
@@ -812,123 +815,421 @@ export const fa = {
 
     items: [
       {
-        id: "structural-certification",
+        id: "judiciary-expert-license",
 
         year: "۱۴۰۳",
 
-        type: "certification",
+        type: "پروانه",
 
-        title: "گواهینامه حرفه‌ای مهندسی سازه",
+        title: "پروانه کارشناس رسمی دادگستری — راه و ساختمان",
 
-        issuer: "شورای بین‌المللی مهندسی",
+        issuer:
+          "قوه قضاییه — مرکز وکلا، کارشناسان رسمی و مشاوران خانواده قوه قضاییه",
 
         description:
-          "گواهینامه تخصصی در زمینه مهندسی سازه، تحلیل و طراحی سازه‌های مهندسی.",
+          "پروانه کارشناسی رسمی دادگستری در رشته راه و ساختمان، استان آذربایجان شرقی.",
 
         fullDescription:
-          "این گواهینامه نشان‌دهنده دانش و توانمندی حرفه‌ای در زمینه تحلیل سازه، طراحی سیستم‌های سازه‌ای و ارائه راهکارهای مهندسی با توجه به الزامات ایمنی، عملکرد و قابلیت اجرا است.",
+          "این پروانه در ۱۵ بهمن ۱۴۰۳ صادر شده است و انجام کارشناسی را در چارچوب حدود صلاحیت مندرج در آن مجاز می‌کند.",
 
-        image: "/images/credentials/certification-01.jpg",
+        image: "/images/credentials/judiciary-expert-license.jpg",
       },
 
       {
-        id: "engineering-excellence-award",
-
-        year: "۱۴۰۲",
-
-        type: "achievement",
-
-        title: "تقدیرنامه برتری در مهندسی",
-
-        issuer: "انجمن جهانی مهندسی",
-
-        description:
-          "تقدیر از مشارکت حرفه‌ای و ارائه راهکارهای نوآورانه در پروژه‌های مهندسی.",
-
-        fullDescription:
-          "این تقدیرنامه به دلیل مشارکت مؤثر در توسعه و اجرای پروژه‌های مهندسی و ارائه راهکارهای فنی با کیفیت، دقت و رویکرد حرفه‌ای اعطا شده است.",
-
-        image: "/images/credentials/award-01.jpg",
-      },
-
-      {
-        id: "project-management-qualification",
-
-        year: "۱۴۰۱",
-
-        type: "qualification",
-
-        title: "صلاحیت حرفه‌ای مدیریت پروژه",
-
-        issuer: "مؤسسه مدیریت مهندسی",
-
-        description:
-          "مدرک تخصصی در زمینه مدیریت و برنامه‌ریزی پروژه‌های پیچیده مهندسی.",
-
-        fullDescription:
-          "این صلاحیت حرفه‌ای بر مهارت‌های برنامه‌ریزی، مدیریت منابع، هماهنگی تیم‌ها، کنترل زمان و نظارت بر اجرای پروژه‌های مهندسی تمرکز دارد.",
-
-        image: "/images/credentials/certification-02.jpg",
-      },
-
-      {
-        id: "professional-recognition",
+        id: "work-experience-letter",
 
         year: "۱۴۰۰",
 
-        type: "recognition",
+        type: "سابقه کار",
 
-        title: "تقدیر از دستاورد حرفه‌ای",
+        title: "گواهی سابقه کار",
 
-        issuer: "انجمن مهندسی و ساخت اروپا",
+        issuer: "شرکت مهندسین مشاور سقف‌گستر",
 
         description:
-          "تقدیر از فعالیت حرفه‌ای و مشارکت مؤثر در حوزه مهندسی و ساخت.",
+          "همکاری از تیر ۱۳۹۵ تا بهمن ۱۴۰۰ در سمت‌های مهندس ناظر، مهندس مجری، مهندس طراح و مسئول دفتر فنی در رشته مهندسی عمران–سازه.",
 
         fullDescription:
-          "این تقدیر به پاس فعالیت مستمر حرفه‌ای، رعایت استانداردهای مهندسی و مشارکت در توسعه راهکارهای مؤثر در پروژه‌های عمرانی و ساختمانی ارائه شده است.",
+          "این گواهی در ۱۲ بهمن ۱۴۰۰ صادر شده و بازه‌ی ۱۲ تیر ۱۳۹۵ تا ۱۲ بهمن ۱۴۰۰ را پوشش می‌دهد. از پروژه‌های ذکرشده: طراحی و نظارت بر کمپ ماده ۱۶ سازمان بهزیستی کشور، نظارت بر فونداسیون کمپرسورهای نیروگاه سهند بناب، طراحی پارکینگ ماشین ایستگاه انتقال گاز مرند، و طراحی و نقشه‌برداری ۱۰۰۰ هکتاری شهرک صنعتی بعثت تبریز.",
 
-        image: "/images/credentials/award-02.jpg",
+        image: "/images/credentials/work-experience-letter.jpg",
       },
 
       {
-        id: "advanced-structural-analysis",
+        id: "nezam-training-courses",
+
+        year: "۱۴۰۰",
+
+        type: "گواهینامه",
+
+        title: "دوره‌های آموزشی حرفه‌ای",
+
+        issuer: "سازمان نظام مهندسی ساختمان استان آذربایجان شرقی",
+
+        description:
+          "گذراندن دوره‌های کارآموزی صلاحیت اجرا (۷۶ ساعت)، مبانی سلامت و ایمنی محیط زیست HSE (۸ ساعت) و وبینار نگاه حقوقی اخلاقی به وظایف طراحی، نظارت و اجرا (۳ ساعت).",
+
+        fullDescription:
+          "گواهی در ۱۲ بهمن ۱۴۰۰ صادر شده است. کارآموزی صلاحیت اجرا از ۱۴ دی تا ۴ اسفند ۱۳۹۹، دوره HSE از ۷ تا ۲۴ دی ۱۳۹۹ و وبینار در ۲۳ دی ۱۴۰۰ برگزار شده است.",
+
+        image: "/images/credentials/nezam-training-courses.jpg",
+      },
+
+      {
+        id: "safe-etabs-training",
+
+        year: "۱۴۰۰",
+
+        type: "گواهینامه",
+
+        title: "آموزش پروژه‌محور نرم‌افزارهای SAFE و ETABS",
+
+        issuer: "سازمان مدیریت و برنامه‌ریزی استان آذربایجان شرقی",
+
+        description: "دوره‌ی ۲۵ ساعته با کسب امتیاز ۹۰ درصد.",
+
+        fullDescription:
+          "دوره در ۱۴ آذر ۱۴۰۰ به پایان رسید و گواهینامه در ۱۶ آذر ۱۴۰۰ صادر شد.",
+
+        image: "/images/credentials/safe-etabs-training.jpg",
+      },
+
+      {
+        id: "amirkabir-journal-paper",
 
         year: "۱۳۹۹",
 
-        type: "certification",
+        type: "مقاله",
 
-        title: "گواهینامه تحلیل پیشرفته سازه",
+        title:
+          "بررسی آزمایشگاهی کنترل فرسایش در پایین‌دست سرریزهای پلکانی با استفاده از ساختار میکروسیلیس و نانو مواد",
 
-        issuer: "مرکز آموزش مهندسی سازه",
+        issuer: "نشریه مهندسی عمران امیرکبیر",
 
         description:
-          "دوره تخصصی تحلیل و بررسی رفتار سازه‌ها تحت شرایط و بارگذاری‌های مختلف.",
+          "مقاله‌ی نشریه، دوره ۵۲، شماره ۴، صفحات ۸۲۷ تا ۸۴۰، با همکاری امیر قادری، رسول دانشفراز و فروغ اشکان.",
 
         fullDescription:
-          "این گواهینامه بر تحلیل پیشرفته رفتار سازه‌ها، بررسی سیستم‌های باربر، ارزیابی عملکرد و استفاده از روش‌های تحلیلی برای دستیابی به طراحی ایمن و بهینه تمرکز دارد.",
+          "این پژوهش اثر افزودن رس، نانو مواد و میکروسیلیس به بستر پایین‌دست سرریزهای پلکانی را بر کنترل فرسایش بررسی می‌کند.",
 
-        image: "/images/credentials/certification-03.jpg",
+        image: "/images/credentials/amirkabir-journal-paper.jpg",
       },
 
       {
-        id: "construction-professional-recognition",
+        id: "abaqus-segment-paper",
+
+        year: "",
+
+        type: "مقاله",
+
+        title:
+          "تعیین مدل رفتاری سگمنت بتن مسلح با الیاف فولادی در نرم‌افزار المان محدود آباکوس",
+
+        issuer: "مقاله پژوهشی",
+
+        description:
+          "مطالعه‌ی عددی استفاده از الیاف فولادی به‌جای آرماتور در سگمنت‌های بتنی پیش‌ساخته‌ی تونل.",
+
+        fullDescription:
+          "این مقاله سگمنت‌های تونل را تحت بار خمش سه‌نقطه‌ای در آباکوس شبیه‌سازی می‌کند. پروژه‌ی خط مترو شهر تورنتو مطالعه‌ی موردی است و از مدل خرابی بتن برای نمایش رفتار کششی و فشاری استفاده شده است.",
+
+        image: "/images/credentials/abaqus-segment-paper.jpg",
+      },
+
+      {
+        id: "masters-degree",
 
         year: "۱۳۹۸",
 
-        type: "recognition",
+        type: "مدرک تحصیلی",
 
-        title: "تقدیرنامه فعالیت حرفه‌ای در ساخت",
+        title: "کارشناسی ارشد مهندسی عمران — سازه",
 
-        issuer: "انجمن متخصصان صنعت ساختمان",
+        issuer: "دانشگاه صنعتی سهند",
 
         description:
-          "تقدیر از فعالیت حرفه‌ای و مشارکت در اجرای پروژه‌های ساختمانی و عمرانی.",
+          "پایان تحصیلات در شهریور ۱۳۹۸؛ دانشنامه در آذر ۱۴۰۰ صادر شد.",
 
         fullDescription:
-          "این تقدیرنامه به دلیل همکاری حرفه‌ای در پروژه‌های ساختمانی، توجه به کیفیت اجرا، رعایت اصول مهندسی و مشارکت مؤثر در فرایند ساخت ارائه شده است.",
+          "دانشنامه‌ی کارشناسی ارشد مهندسی عمران–سازه از دانشکده‌ی مهندسی عمران، صادرشده در ۱۳ آذر ۱۴۰۰. ترجمه‌ی رسمی انگلیسی آن نیز موجود است.",
 
-        image: "/images/credentials/award-03.jpg",
+        image: "/images/credentials/masters-degree-fa.jpg",
+      },
+
+      {
+        id: "civil-congress-presentation",
+
+        year: "۱۳۹۸",
+
+        type: "دستاورد",
+
+        title: "ارائه‌ی مقاله — یازدهمین کنگره‌ی ملی مهندسی عمران",
+
+        issuer: "دانشگاه شیراز",
+
+        description:
+          "ارائه‌ی مقاله‌ای درباره‌ی بتن خودترمیم‌شونده‌ی حاوی میکروارگانیسم در ۱۰ و ۱۱ اردیبهشت ۱۳۹۸.",
+
+        fullDescription:
+          "گواهی ارائه‌ی مقاله‌ی «بررسی برخی از خواص مکانیکی بتن‌های خودترمیم‌شونده حاوی میکروارگانیسم» که توسط رضا زایرکعبه، علیرضا محمدجعفری صادقی، حسن افشین و راحله مجدانی تهیه شده است.",
+
+        image: "/images/credentials/civil-congress-presentation.jpg",
+      },
+
+      {
+        id: "civil-congress-paper",
+
+        year: "۱۳۹۸",
+
+        type: "مقاله",
+
+        title:
+          "بررسی برخی از خواص مکانیکی بتن‌های خودترمیم‌شونده حاوی میکروارگانیسم",
+
+        issuer: "یازدهمین کنگره‌ی ملی مهندسی عمران، دانشگاه شیراز",
+
+        description:
+          "مقاله‌ی کنگره، با همکاری علیرضا محمدجعفری صادقی، حسن افشین و راحله مجدانی.",
+
+        fullDescription:
+          "این مقاله اثر باکتری Sporosarcina pasteurii را بر مقاومت فشاری، مقاومت خمشی و جذب انرژی ملات‌های سیمانی بررسی می‌کند.",
+
+        image: "/images/credentials/civil-congress-paper.jpg",
+      },
+
+      {
+        id: "bachelors-degree",
+
+        year: "۱۳۹۵",
+
+        type: "مدرک تحصیلی",
+
+        title: "کارشناسی مهندسی عمران",
+
+        issuer: "دانشگاه مراغه",
+
+        description:
+          "پایان تحصیلات در شهریور ۱۳۹۵؛ دانشنامه در آبان ۱۴۰۰ صادر شد.",
+
+        fullDescription:
+          "دانشنامه‌ی کارشناسی مهندسی عمران، با پایان تحصیلات در ۲۷ شهریور ۱۳۹۵ و صدور در ۲۳ آبان ۱۴۰۰. ترجمه‌ی رسمی انگلیسی آن نیز موجود است.",
+
+        image: "/images/credentials/bachelors-degree-fa.jpg",
+      },
+
+      {
+        id: "smaw-welding-certificate",
+
+        year: "۱۳۹۵",
+
+        type: "گواهینامه",
+
+        title: "گواهینامه مهارت — جوشکار سازه‌های فولادی با فرایند SMAW",
+
+        issuer: "سازمان آموزش فنی و حرفه‌ای استان آذربایجان شرقی",
+
+        description: "دوره‌ی ۴۹۶ ساعته با نمره‌ی ۷۷ از ۱۰۰ (خوب).",
+
+        fullDescription:
+          "ارزشیابی مهارت در ۲۶ شهریور ۱۳۹۵ و صدور گواهینامه در ۱۴ مهر ۱۳۹۵ انجام شده است؛ اعتبار گواهینامه طبق استاندارد سازمان آموزش فنی و حرفه‌ای ۵ سال است.",
+
+        image: "/images/credentials/smaw-welding-certificate.jpg",
+      },
+
+      {
+        id: "lab-safety-workshop",
+
+        year: "۱۳۹۵",
+
+        type: "گواهینامه",
+
+        title: "کارگاه آموزشی — ایمنی کار در آزمایشگاه‌های مهندسی عمران",
+
+        issuer: "دانشگاه صنعتی سهند",
+
+        description: "کارگاه آموزشی ۴ ساعته در ۲۴ آبان ۱۳۹۵.",
+
+        fullDescription:
+          "کارگاه در دانشگاه صنعتی سهند برگزار شد و گواهی آن در ۲۷ آبان ۱۳۹۵ با امضای مسئول ایمنی آزمایشگاه‌ها و مدرس کارگاه صادر شد.",
+
+        image: "/images/credentials/lab-safety-workshop.jpg",
+      },
+
+      {
+        id: "welding-inspection-certificate",
+
+        year: "۱۳۹۴",
+
+        type: "گواهینامه",
+
+        title: "گواهینامه مهارت — بازرس چشمی قطعات جوشکاری‌شده",
+
+        issuer: "سازمان آموزش فنی و حرفه‌ای استان آذربایجان شرقی",
+
+        description: "دوره‌ی ۲۱۰ ساعته با نمره‌ی ۷۳ از ۱۰۰ (خوب).",
+
+        fullDescription:
+          "ارزشیابی مهارت در ۱۳ شهریور ۱۳۹۴ و صدور گواهینامه در ۲۵ مهر ۱۳۹۴ انجام شده است؛ اعتبار گواهینامه طبق استاندارد سازمان آموزش فنی و حرفه‌ای ۵ سال است.",
+
+        image: "/images/credentials/welding-inspection-certificate.jpg",
+      },
+
+      {
+        id: "concrete-conference-plaque",
+
+        year: "۱۳۹۳",
+
+        type: "تقدیر",
+
+        title: "لوح سپاس و تقدیر — مسابقات همایش بتن و زلزله",
+
+        issuer: "گروه مهندسی عمران، دانشگاه مراغه",
+
+        description:
+          "تقدیر از کسب مقام دوم مسابقه‌ی CUBE و مقام سوم مسابقه‌ی EPD.",
+
+        fullDescription:
+          "لوح در اسفند ۱۳۹۳ با امضای دکتر بابک علی‌نژاد، مدیر گروه مهندسی عمران، برای دستاوردهای هفدهمین همایش سالیانه‌ی بتن و زلزله صادر شده است.",
+
+        image: "/images/credentials/concrete-conference-plaque.jpg",
+      },
+
+      {
+        id: "autocad-certificate",
+
+        year: "۱۳۹۳",
+
+        type: "گواهینامه",
+
+        title: "گواهینامه پایان دوره‌ی AutoCAD I",
+
+        issuer: "Tehran Institute of Technology",
+
+        description: "دوره‌ی ۶۰ ساعته با نمره‌ی ۸۲ از ۱۰۰.",
+
+        fullDescription:
+          "دوره در ۱۷ اردیبهشت ۱۳۹۳ به پایان رسید و گواهینامه در ۲۱ بهمن ۱۳۹۳ صادر شد.",
+
+        image: "/images/credentials/autocad-certificate.jpg",
+      },
+
+      {
+        id: "concrete-cube-second-place",
+
+        year: "۱۳۹۳",
+
+        type: "دستاورد",
+
+        title: "مقام دوم — مسابقه‌ی CUBE",
+
+        issuer: "شاخه‌ی ایران موسسه‌ی بین‌المللی بتن (ACI) — مرکز تحقیقات بتن",
+
+        description:
+          "کسب مقام دوم مسابقه‌ی مکعب بتنی هدفمند (CUBE) توسط تیم دانشجویی دانشگاه مراغه.",
+
+        fullDescription:
+          "اعطاشده در هفدهمین همایش سالیانه‌ی بتن و زلزله، ۲۴ و ۲۵ آذر ۱۳۹۳، به تیم دانشگاه مراغه که رضا زایرکعبه از اعضای آن بود. اساتید راهنما: دکتر بابک علی‌نژاد و مهندس امین‌اله حسامی.",
+
+        image: "/images/credentials/concrete-cube-second-place.jpg",
+      },
+
+      {
+        id: "concrete-epd-third-place",
+
+        year: "۱۳۹۳",
+
+        type: "دستاورد",
+
+        title: "مقام سوم — مسابقه‌ی قاب محافظ تخم‌مرغ (EPD)",
+
+        issuer: "شاخه‌ی ایران موسسه‌ی بین‌المللی بتن (ACI) — مرکز تحقیقات بتن",
+
+        description:
+          "کسب مقام سوم مسابقه‌ی قاب محافظ تخم‌مرغ (EPD) توسط تیم دانشجویی دانشگاه مراغه.",
+
+        fullDescription:
+          "اعطاشده در هفدهمین همایش سالیانه‌ی بتن و زلزله، ۲۴ و ۲۵ آذر ۱۳۹۳، به تیم دانشگاه مراغه که رضا زایرکعبه از اعضای آن بود.",
+
+        image: "/images/credentials/concrete-epd-third-place.jpg",
+      },
+
+      {
+        id: "movement-festival-4-certificate",
+
+        year: "۱۳۹۳",
+
+        type: "شرکت",
+
+        title: "گواهی شرکت در چهارمین جشنواره‌ی دانشگاهی حرکت",
+
+        issuer: "دانشگاه مراغه",
+
+        description:
+          "شرکت به‌عنوان عضو انجمن علمی دانشجویی مهندسی عمران در بخش نمایشگاهی جشنواره.",
+
+        fullDescription:
+          "جشنواره‌ی ویژه‌ی انجمن‌های علمی دانشجویی سه روز، از ۲۶ تا ۲۸ مهر ۱۳۹۳، برگزار شد و گواهی در ۳۰ مهر ۱۳۹۳ صادر شده است.",
+
+        image: "/images/credentials/movement-festival-4-certificate.jpg",
+      },
+
+      {
+        id: "movement-festival-4-letter",
+
+        year: "۱۳۹۳",
+
+        type: "تقدیر",
+
+        title: " تقدیر نامه — چهارمین جشنواره‌ی دانشگاهی حرکت",
+
+        issuer: "دانشگاه مراغه",
+
+        description:
+          "نامه‌ای خطاب به انجمن علمی مهندسی عمران برای تجلیل از برگزیده‌شدن در بخش غرفه‌ی جشنواره.",
+
+        fullDescription:
+          "به تاریخ ۳۰ مهر ۱۳۹۳ و با امضای دکتر صالح شهابی‌وند، سرپرست دانشگاه مراغه، و معاون فرهنگی و اجتماعی.",
+
+        image: "/images/credentials/movement-festival-4-letter.jpg",
+      },
+
+      {
+        id: "movement-festival-3-certificate",
+
+        year: "۱۳۹۲",
+
+        type: "شرکت",
+
+        title: "گواهی شرکت در سومین جشنواره‌ی دانشگاهی حرکت",
+
+        issuer: "دانشگاه مراغه",
+
+        description:
+          "شرکت به‌عنوان عضو انجمن علمی دانشجویی مهندسی عمران در بخش نمایشگاهی جشنواره.",
+
+        fullDescription:
+          "جشنواره‌ی سه‌روزه از ۱۱ تا ۱۳ آبان ۱۳۹۲ برگزار شد و گواهی در ۱۳ آبان ۱۳۹۲ صادر شده است.",
+
+        image: "/images/credentials/movement-festival-3-certificate.jpg",
+      },
+
+      {
+        id: "icdl-certificate",
+
+        year: "۱۳۹۱",
+
+        type: "گواهینامه",
+
+        title: "گواهینامه مهارت — رایانه‌کار ICDL درجه ۲",
+
+        issuer: "سازمان آموزش فنی و حرفه‌ای استان آذربایجان شرقی",
+
+        description: "دوره‌ی ۳۲ ساعته با نمره‌ی ۸۳ از ۱۰۰ (خیلی خوب).",
+
+        fullDescription:
+          "ارزشیابی مهارت در ۱۷ شهریور ۱۳۹۱ و صدور گواهینامه در ۱۱ دی ۱۳۹۱ انجام شده است؛ اعتبار گواهینامه طبق استاندارد سازمان آموزش فنی و حرفه‌ای ۵ سال است.",
+
+        image: "/images/credentials/icdl-certificate.jpg",
       },
     ],
   },

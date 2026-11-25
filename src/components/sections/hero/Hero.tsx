@@ -41,14 +41,14 @@ export default function Hero({ locale }: HeroProps) {
           className="mt-10 flex flex-wrap items-center justify-between gap-4 md:justify-start"
         >
           <Link
-            href={`/${locale}/project`}
+            href={`/${locale}/services`}
             className="inline-flex min-w-48 items-center justify-center rounded-full border border-accent bg-accent-light px-10 py-2.5 text-sm font-medium text-navy-sec transition"
           >
             {t.hero.primaryCta}
           </Link>
 
           <Link
-            href={`/${locale}/account`}
+            href={`/${locale}/contact`}
             className="inline-flex min-w-48 items-center justify-center rounded-full bg-navy px-10 py-2.5 text-sm font-medium text-accent-light backdrop-blur-sm transition"
           >
             {t.hero.secondaryCta}

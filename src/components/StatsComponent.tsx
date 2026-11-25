@@ -14,109 +14,46 @@ type StatsProps = {
   locale: Locale;
 };
 
-type ParsedStat = {
-  number: number;
-  prefix: string;
-  suffix: string;
-};
-
-function normalizeDigits(value: string) {
-  return value
-    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
-    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
-}
-
-function parseStatValue(value: string): ParsedStat {
-  const normalized = normalizeDigits(value);
-  const match = normalized.match(/\d+/);
-
-  if (!match || match.index === undefined) {
-    return { number: 0, prefix: value, suffix: "" };
-  }
-
-  const start = match.index;
-  const end = start + match[0].length;
-
-  return {
-    number: Number(match[0]),
-    prefix: value.slice(0, start),
-    suffix: value.slice(end),
-  };
-}
-
-function formatNumber(value: number, locale: Locale) {
-  return new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US").format(
-    Math.round(value),
-  );
-}
-
 export default function StatsComponent({ locale }: StatsProps) {
   const t = getDictionary(locale);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      const items = gsap.utils.toArray<HTMLElement>(
-        "[data-stat]",
+      const cards = gsap.utils.toArray<HTMLElement>(
+        "[data-credential]",
         containerRef.current,
       );
 
-      items.forEach((item, index) => {
-        const numberElement =
-          item.querySelector<HTMLElement>("[data-stat-number]");
+      const media = gsap.matchMedia();
 
-        if (!numberElement) return;
-
-        const rawValue = numberElement.dataset.value;
-        if (!rawValue) return;
-
-        const { number, prefix, suffix } = parseStatValue(rawValue);
-
-        const prefixElement =
-          item.querySelector<HTMLElement>("[data-stat-prefix]");
-        const suffixElement =
-          item.querySelector<HTMLElement>("[data-stat-suffix]");
-
-        if (prefixElement) prefixElement.textContent = prefix;
-        if (suffixElement) suffixElement.textContent = suffix;
-
-        const counter = { value: 0 };
-
-        numberElement.textContent = formatNumber(0, locale);
-
-        const timeline = gsap.timeline({
-          scrollTrigger: {
-            trigger: item,
-            start: "top 88%",
-            once: true,
-          },
-        });
-
-        timeline.fromTo(
-          item,
-          { y: 20, autoAlpha: 0 },
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(
+          cards,
           {
-            y: 0,
+            autoAlpha: 0,
+            y: 32,
+            rotateX: -8,
+            clipPath: "inset(0 0 18% 0)",
+          },
+          {
             autoAlpha: 1,
-            duration: 0.65,
+            y: 0,
+            rotateX: 0,
+            clipPath: "inset(0 0 0% 0)",
+            duration: 0.85,
             ease: "power3.out",
-            delay: index * 0.04,
-          },
-        );
-
-        timeline.to(
-          counter,
-          {
-            value: number,
-            duration: 1.7,
-            ease: "power2.out",
-            onUpdate: () => {
-              numberElement.textContent = formatNumber(counter.value, locale);
+            stagger: 0.12,
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "top 88%",
+              once: true,
             },
           },
-          "-=0.25",
         );
       });
+
+      return () => media.revert();
     },
     {
       scope: containerRef,
@@ -126,59 +63,89 @@ export default function StatsComponent({ locale }: StatsProps) {
   );
 
   return (
-    <div ref={containerRef} className="relative z-20 mx-auto mt-4 w-full px-4">
+    <section
+      ref={containerRef}
+      className="relative z-999 mx-auto -mt-2 w-full px-4"
+    >
       <div
         className="
-      mx-auto grid max-w-3xl grid-cols-2
-      divide-x divide-y divide-border/60
-      overflow-hidden rounded-md border border-border/60
-      bg-accent-light/30 backdrop-blur
-      md:grid-cols-4 md:divide-y-0
-    "
+    mx-auto grid max-w-5xl grid-cols-2
+    gap-px overflow-hidden rounded-lg
+    border border-border/60 bg-border/60
+    md:grid-cols-3 xl:grid-cols-5 
+  "
       >
-        {t.stats.map((stat, index) => {
-          const { prefix, suffix } = parseStatValue(stat.value);
-
-          return (
-            <div
-              key={`${stat.label}-${index}`}
-              data-stat
-              className="
-    flex min-h-20 flex-col items-center justify-center
-    gap-1 px-2 py-3 text-center
-    md:min-h-24 md:px-3 md:py-3
+        {t.stats.map((item, index) => (
+          <article
+            key={`${item.value}-${index}`}
+            data-credential
+            className="
+    relative isolate flex h-full min-h-60 flex-col
+    justify-center items-center overflow-hidden
+    bg-background px-3 py-3
+    transition-colors duration-300
+    sm:px-4 sm:py-3.5
   "
-            >
-              <div
-                dir="ltr"
-                className="
-    flex items-baseline justify-center gap-0.5
-    whitespace-nowrap text-xl font-semibold
-    leading-tight tracking-tight tabular-nums
-    sm:text-2xl
-  "
-              >
-                <span data-stat-prefix>{prefix}</span>
+          >
+            {/* Background image */}
+            {item.image && (
+              <>
+                <div
+                  className="absolute inset-0 z-0 bg-cover bg-center opacity-20 grayscale"
+                  style={{
+                    backgroundImage: `url("${item.image}")`,
+                    transform: "scale(1.05)",
+                  }}
+                  aria-hidden="true"
+                />
 
-                <span data-stat-number data-value={stat.value}>
-                  {formatNumber(0, locale)}
-                </span>
+                {/* Contrast overlay */}
+                <div
+                  className="
+          absolute inset-0 z-0
+          bg-linear-to-t
+          from-navy/60 via-accfrom-navy/45 to-navy/10
+        "
+                  aria-hidden="true"
+                />
+              </>
+            )}
 
-                <span data-stat-suffix>{suffix}</span>
-              </div>
-
+            {/* Card content */}
+            <div className="relative z-10 flex flex-col justify-between gap-6">
               <span
-                className="
-    max-w-full text-xs font-medium leading-4
-    text-text/60
-  "
+                dir="ltr"
+                className={`
+        font-mono text-xs tracking-widest
+        ${item.image ? "text-navy/60" : "text-navy/35"}
+      `}
               >
-                {stat.label}
+                {String(index + 1).padStart(2, "0")}
               </span>
+
+              <div className="flex flex-col gap-1">
+                <h3
+                  className={`
+          text-xs font-semibold leading-5 sm:text-sm
+          ${item.image ? "text-white" : "text-text"}
+        `}
+                >
+                  {item.value}
+                </h3>
+
+                <p
+                  className={`
+          text-xs leading-5
+          ${item.image ? "text-white/65" : "text-text/50"}
+        `}
+                >
+                  {item.label}
+                </p>
+              </div>
             </div>
-          );
-        })}
+          </article>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }

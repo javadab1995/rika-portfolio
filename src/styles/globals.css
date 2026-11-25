@@ -134,6 +134,7 @@ html.lenis body {
   &::before {
     z-index: -2;
     background-attachment: fixed;
+    
   }
 
   &::after {
@@ -231,12 +232,12 @@ html.lenis body {
     display: block;
     padding: 0.5rem;
     text-decoration: none;
-    color: var(--text);
 
     &:hover {
       position: relative;
       display: block;
       anchor-name: --test;
+      color: var(--background);
     }
   }
 }

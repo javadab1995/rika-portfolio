@@ -2,11 +2,8 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import {
-  MapPin,
-  BriefcaseBusiness,
-  ArrowUpLeft,
-} from "lucide-react";
+import { MapPin, BriefcaseBusiness, ArrowUpLeft } from "lucide-react";
+
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,45 +17,62 @@ type AboutSectionProps = {
   locale: Locale;
 };
 
-export default function AboutSection({
-  locale,
-}: AboutSectionProps) {
+export default function AboutSection({ locale }: AboutSectionProps) {
   const t = getDictionary(locale);
   const sectionRef = useRef<HTMLElement>(null);
   const isEnglish = locale === "en";
+
+  const gallery = [
+    {
+      src: "/images/hero/construction_site_portrait.jpg",
+      alt: t.about.imageAlt,
+      main: true,
+    },
+    {
+      src: "/images/hero/hero.jpg",
+      alt: isEnglish ? "Building construction project" : "پروژه ساختمانی",
+    },
+    {
+      src: "/images/hero/blueprint_review.jpg",
+      alt: isEnglish
+        ? "Civil engineering site inspection"
+        : "بازدید و نظارت پروژه عمرانی",
+    },
+    {
+      src: "/images/hero/site_engineer_portrait.jpg",
+      alt: isEnglish
+        ? "Structural construction details"
+        : "جزئیات سازه و عملیات اجرایی",
+    },
+  ];
 
   useGSAP(
     () => {
       const section = sectionRef.current;
       if (!section) return;
 
-      const image = section.querySelector<HTMLElement>(
+      const images = gsap.utils.toArray<HTMLElement>(
         "[data-about-image]",
+        section,
       );
-      const content = section.querySelectorAll<HTMLElement>(
+
+      const content = gsap.utils.toArray<HTMLElement>(
         "[data-about-content]",
+        section,
       );
+
       const details = gsap.utils.toArray<HTMLElement>(
         "[data-about-detail]",
         section,
       );
-      const stats = gsap.utils.toArray<HTMLElement>(
-        "[data-about-stat]",
-        section,
-      );
 
-      const animatedElements = [
-        ...(image ? [image] : []),
-        ...Array.from(content),
-        ...details,
-        ...stats,
-      ];
+      const animatedElements = [...images, ...content, ...details];
 
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const reset = () => {
-          gsap.set(image, {
+          gsap.set(images, {
             autoAlpha: 0,
             clipPath: "inset(0 0 100% 0)",
           });
@@ -72,11 +86,6 @@ export default function AboutSection({
             autoAlpha: 0,
             x: isEnglish ? 18 : -18,
           });
-
-          gsap.set(stats, {
-            autoAlpha: 0,
-            y: 20,
-          });
         };
 
         const play = () => {
@@ -85,14 +94,13 @@ export default function AboutSection({
 
           const timeline = gsap.timeline();
 
-          if (image) {
-            timeline.to(image, {
-              autoAlpha: 1,
-              clipPath: "inset(0 0 0% 0)",
-              duration: 1.15,
-              ease: "power3.inOut",
-            });
-          }
+          timeline.to(images, {
+            autoAlpha: 1,
+            clipPath: "inset(0 0 0% 0)",
+            duration: 1,
+            stagger: 0.12,
+            ease: "power3.inOut",
+          });
 
           timeline.to(
             content,
@@ -103,7 +111,7 @@ export default function AboutSection({
               stagger: 0.12,
               ease: "power3.out",
             },
-            "-=0.65",
+            "-=0.55",
           );
 
           timeline.to(
@@ -115,19 +123,7 @@ export default function AboutSection({
               stagger: 0.12,
               ease: "power2.out",
             },
-            "-=0.4",
-          );
-
-          timeline.to(
-            stats,
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.7,
-              stagger: 0.12,
-              ease: "power3.out",
-            },
-            "-=0.3",
+            "-=0.35",
           );
         };
 
@@ -152,6 +148,7 @@ export default function AboutSection({
     {
       scope: sectionRef,
       dependencies: [locale],
+      revertOnUpdate: true,
     },
   );
 
@@ -182,46 +179,60 @@ export default function AboutSection({
         </div>
 
         {/* Profile */}
-        <div
-          className={`grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12 ${
-            isEnglish ? "" : ""
-          }`}
-        >
-          {/* Image */}
-          <div
-            className={`lg:col-span-5 ${
-              isEnglish ? "lg:order-1" : "lg:order-1"
-            }`}
-          >
-            <div
-              data-about-image
-              className="relative aspect-4/5 overflow-hidden bg-surface-secondary"
-            >
-              <Image
-                src="/images/about.jpg"
-                alt={t.about.imageAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
-              />
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Image gallery */}
+          <div className="min-w-0 lg:col-span-5">
+            <div className="grid h-115 grid-cols-[1.3fr_1fr] grid-rows-3 gap-2 sm:h-132.5">
+              {gallery.map((image, index) => (
+                <div
+                  key={image.src}
+                  data-about-image
+                  className={`
+                    group relative min-h-0 overflow-hidden
+                    bg-surface-secondary
+                    ${index === 0 ? "row-span-3" : ""}
+                  `}
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes={
+                      index === 0
+                        ? "(max-width: 1024px) 65vw, 28vw"
+                        : "(max-width: 1024px) 35vw, 17vw"
+                    }
+                    className="
+                      object-cover
+                      transition-transform duration-700
+                      ease-out group-hover:scale-105
+                    "
+                  />
 
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-black/60 to-transparent px-5 pb-5 pt-16 text-white sm:px-6 sm:pb-6">
-                <span className="font-mono text-[10px] tracking-[0.16em] sm:text-xs">
-                  RIKA / PROFILE
-                </span>
+                  {index === 0 && (
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-black/60 to-transparent px-4 pb-5 pt-16 text-white sm:px-5">
+                      <span className="font-mono text-[10px] tracking-[0.16em] sm:text-xs">
+                        RIKA / PROFILE
+                      </span>
 
-                <ArrowUpLeft
-                  aria-hidden="true"
-                  className={`h-5 w-5 ${
-                    isEnglish ? "rotate-90" : ""
-                  }`}
-                  strokeWidth={1.5}
-                />
-              </div>
+                      <ArrowUpLeft
+                        aria-hidden="true"
+                        className={`h-5 w-5 ${isEnglish ? "rotate-90" : ""}`}
+                        strokeWidth={1.5}
+                      />
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
 
             <div className="mt-3 flex items-center justify-between gap-4 text-[10px] uppercase tracking-[0.12em] text-text/45 sm:text-xs">
-              <span>{isEnglish ? "Professional profile" : "پروفایل حرفه‌ای"}</span>
+              <span>
+                {isEnglish
+                  ? "Professional profile & projects"
+                  : "پروفایل حرفه‌ای و پروژه‌ها"}
+              </span>
+
               <span dir="ltr">RIKA / 01</span>
             </div>
           </div>
@@ -236,6 +247,7 @@ export default function AboutSection({
             </p>
 
             <div className="mt-9 border-t border-border">
+              {/* Professional role */}
               <div
                 data-about-detail
                 className="grid grid-cols-[28px_1fr] gap-4 border-b border-border py-5 sm:grid-cols-[36px_1fr] sm:gap-5"
@@ -257,6 +269,7 @@ export default function AboutSection({
                 </div>
               </div>
 
+              {/* Location */}
               <div
                 data-about-detail
                 className="grid grid-cols-[28px_1fr] gap-4 border-b border-border py-5 sm:grid-cols-[36px_1fr] sm:gap-5"
@@ -278,54 +291,23 @@ export default function AboutSection({
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* Statistics */}
-        <div className="mt-12 grid grid-cols-1 border-y border-border sm:grid-cols-3 lg:mt-16">
-          {t.about.stats.map((stat, index) => (
-            <div
-              key={stat.label}
-              data-about-stat
-              className={`
-                flex min-w-0 items-start justify-between gap-4 py-5
-                sm:flex-col sm:justify-start sm:gap-3 sm:px-6 sm:py-7
-                ${
-                  index !== 0
-                    ? "border-t border-border sm:border-t-0"
-                    : ""
-                }
-                ${
-                  index > 0
-                    ? isEnglish
-                      ? "sm:border-l"
-                      : "sm:border-r"
-                    : ""
-                }
-                border-border
-                ${
-                  index === 0
-                    ? isEnglish
-                      ? "sm:pl-0"
-                      : "sm:pr-0"
-                    : ""
-                }
-              `}
-            >
-              <p
-                className="order-2 max-w-[55%] text-xs leading-5 text-text/55 sm:order-1 sm:max-w-none sm:text-sm"
+            {/* More about link */}
+            <div data-about-content className="mt-8">
+              <a
+                href={`/${locale}/about`}
+                className="group inline-flex items-center gap-3 text-sm font-medium text-foreground transition-colors hover:text-accent"
               >
-                {stat.label}
-              </p>
+                <span>{t.about.link}</span>
 
-              <p
-                dir="auto"
-                className="order-1 text-3xl font-semibold leading-none tracking-tight text-foreground tabular-nums sm:order-2 sm:text-4xl"
-              >
-                {stat.value}
-              </p>
+                <ArrowUpLeft
+                  className={`h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 ${
+                    isEnglish ? "rotate-90" : ""
+                  }`}
+                />
+              </a>
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>

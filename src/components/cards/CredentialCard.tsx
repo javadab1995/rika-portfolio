@@ -40,7 +40,7 @@ export default function CredentialCard({ item, locale }: CredentialCardProps) {
       <div className="p-5">
         <Button>
           <span>{item.type}</span>
-          <Link href="/credentials">
+          <Link href={`/${locale}/credentials`}>
             {locale === "en" ? (
               <ArrowUpRight className="transition-transform duration-300 group-hover:-translate-x-0.5 w-4 h-4" />
             ) : (

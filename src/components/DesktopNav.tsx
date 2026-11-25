@@ -36,8 +36,8 @@ export default function DesktopNav({
                 <Link
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative block text-sm transition-colors duration-200 hover:text-accent ${
-                    isActive ? "text-accent font-semibold " : "opacity-75 "
+                  className={`relative block text-sm transition-colors duration-200  ${
+                    isActive ? "text-accent font-semibold " : ""
                   }`}
                 >
                   {item.title}

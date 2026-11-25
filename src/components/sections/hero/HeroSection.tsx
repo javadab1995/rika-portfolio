@@ -11,7 +11,6 @@ import type { MutableRefObject } from "react";
 
 import type { Locale } from "@/src/types/common";
 import Hero from "./Hero";
-import StatsComponent from "../../StatsComponent";
 import BuildingModel from "./BuildingModel";
 
 
@@ -235,9 +234,7 @@ export default function HeroSection({ locale }: { locale: Locale }) {
             <Hero locale={locale} />
           </div>
 
-          <div className="mt-auto pointer-events-auto relative z-20">
-            <StatsComponent locale={locale} />
-          </div>
+         
         </div>
 
         <div className="pointer-events-none absolute bottom-5 left-6 z-20 hidden items-center gap-3 text-[10px] tracking-[0.18em] text-[#777e7d] md:flex">

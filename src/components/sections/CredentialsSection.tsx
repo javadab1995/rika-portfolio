@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpLeft } from "lucide-react";
 import gsap from "gsap";
@@ -23,7 +23,7 @@ export default function CredentialsSection({
 }: HeaderProps) {
   const t = getDictionary(locale);
   const sectionRef = useRef<HTMLElement>(null);
-
+ 
   useGSAP(
     () => {
       const section = sectionRef.current;
@@ -94,6 +94,31 @@ export default function CredentialsSection({
 
   const isEnglish = locale === "en";
   const ArrowIcon = isEnglish ? ArrowRight : ArrowLeft;
+
+const credentialItems = t.home.credentials.items;
+
+const [randomItems, setRandomItems] = useState<
+  (typeof credentialItems)[number][]
+>([]);
+
+useEffect(() => {
+  const selectRandomItems = () => {
+    const items = [...credentialItems];
+
+    for (let i = items.length - 1; i > 0; i--) {
+      const randomBuffer = new Uint32Array(1);
+      crypto.getRandomValues(randomBuffer);
+
+      const j = randomBuffer[0] % (i + 1);
+
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+
+    setRandomItems(items.slice(0, 4));
+  };
+
+  selectRandomItems();
+}, [credentialItems]);
 
   return (
     <section
@@ -167,7 +192,7 @@ export default function CredentialsSection({
             </div>
 
             <div className="divide-y divide-border border-y border-border">
-              {t.home.credentials.items.slice(0, 2).map((item, index) => (
+              {randomItems.map((item, index) => (
                 <article
                   key={item.title}
                   data-credential-item

@@ -23,7 +23,7 @@ export default function ProcessSection({ locale }: HeaderProps) {
           />
 
           <Button>
-            <Link href="/process" className="flex items-center gap-2">
+            <Link href={`/${locale}/process`} className="flex items-center gap-2">
               <span>{t.home.process.viewFullProcess}</span>
 
               {locale === "en" ? (

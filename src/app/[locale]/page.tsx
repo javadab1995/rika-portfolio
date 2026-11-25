@@ -1,11 +1,12 @@
 import AboutSection from "@/src/components/AboutSection";
 import ContactCTA from "@/src/components/ContactCTA";
 import FeaturedSection from "@/src/components/FeaturedSection";
-import InsightsSection from "@/src/components/InsightsSection";
+
 import ProcessSection from "@/src/components/ProcessSection";
 import CredentialsSection from "@/src/components/sections/CredentialsSection";
 import HeroSection from "@/src/components/sections/hero/HeroSection";
-import TestimonialsSection from "@/src/components/TestimonialsSection";
+import StatsComponent from "@/src/components/StatsComponent";
+
 import type { Locale } from "@/src/types/common";
 
 type PageProps = {
@@ -18,6 +19,10 @@ export default async function Page({ params }: PageProps) {
   return (
     <main className="min-h-screen">
       <HeroSection locale={locale} />
+
+      <div className="-mt-10 pointer-events-auto">
+        <StatsComponent locale={locale} />
+      </div>
 
       <div className="mx-auto flex max-w-7xl flex-col gap-24 px-6 xl:px-0">
         <FeaturedSection locale={locale} />
@@ -33,15 +38,8 @@ export default async function Page({ params }: PageProps) {
 
         <CredentialsSection locale={locale} />
 
-        <section className="grid gap-8 rounded-md bg-accent-light/50 p-8 lg:grid-cols-2 lg:p-12">
-          <TestimonialsSection locale={locale} />
-          <InsightsSection locale={locale} />
-        </section>
-
         <ContactCTA locale={locale} />
       </div>
-
-   
     </main>
   );
 }

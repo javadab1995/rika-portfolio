@@ -147,7 +147,7 @@ export default function AboutSection({ locale }: HeaderProps) {
           className="relative aspect-4/5 overflow-hidden rounded-sm bg-surface-secondary"
         >
           <Image
-            src="/images/hero.jpg"
+            src="/images/hero/hero.jpg"
             alt={
               locale === "fa"
                 ? "مهندس در حال بررسی پروژه عمرانی"

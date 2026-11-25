@@ -63,7 +63,7 @@ export default function MobileNav({
         onClick={toggle}
         className={`
           absolute inset-0 h-full w-full cursor-default
-          bg-black/25 transition-opacity duration-300
+           transition-opacity duration-300
           ${isOpen ? "opacity-100" : "opacity-0"}
         `}
       />
@@ -186,8 +186,8 @@ export default function MobileNav({
               onClick={toggle}
               tabIndex={isOpen ? 0 : -1}
               className="
-                group flex min-h-14 items-center justify-between
-                bg-foreground px-5 py-4 text-background
+                group flex min-h-14 items-center justify-center
+                 text-center px-5 py-4  gap-2 bg-navy text-background
                 transition-colors duration-300 hover:bg-accent
               "
             >
