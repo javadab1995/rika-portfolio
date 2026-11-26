@@ -27,6 +27,10 @@ const RobotoMono = localFont({
 export const metadata: Metadata = {
   title: "Rika Portfolio",
   description: "Personal portfolio",
+
+  icons: {
+    icon: "/favicon/favicon.ico",
+  },
 };
 
 export default function RootLayout({

@@ -65,7 +65,7 @@ export default function StatsComponent({ locale }: StatsProps) {
   return (
     <section
       ref={containerRef}
-      className="relative z-999 mx-auto -mt-2 w-full px-4"
+      className="relative  mx-auto -mt-2 w-full px-4"
     >
       <div
         className="
@@ -80,18 +80,18 @@ export default function StatsComponent({ locale }: StatsProps) {
             key={`${item.value}-${index}`}
             data-credential
             className="
-    relative isolate flex h-full min-h-60 flex-col
-    justify-center items-center overflow-hidden
-    bg-background px-3 py-3
-    transition-colors duration-300
-    sm:px-4 sm:py-3.5
-  "
+  relative isolate flex h-full min-h-60 flex-col
+  items-center justify-center overflow-hidden
+  bg-surface px-3 py-3
+  transition-colors duration-300
+  sm:px-4 sm:py-3.5
+"
           >
             {/* Background image */}
             {item.image && (
               <>
                 <div
-                  className="absolute inset-0 z-0 bg-cover bg-center opacity-20 grayscale"
+                  className="absolute inset-0 z-0 bg-cover bg-center opacity-25 grayscale"
                   style={{
                     backgroundImage: `url("${item.image}")`,
                     transform: "scale(1.05)",
@@ -99,45 +99,42 @@ export default function StatsComponent({ locale }: StatsProps) {
                   aria-hidden="true"
                 />
 
-                {/* Contrast overlay */}
                 <div
                   className="
-          absolute inset-0 z-0
-          bg-linear-to-t
-          from-navy/60 via-accfrom-navy/45 to-navy/10
-        "
+        absolute inset-0 z-0
+        bg-linear-to-t
+        from-navy/85 via-navy/50 to-navy/10
+      "
                   aria-hidden="true"
                 />
               </>
             )}
-
             {/* Card content */}
             <div className="relative z-10 flex flex-col justify-between gap-6">
               <span
                 dir="ltr"
                 className={`
-        font-mono text-xs tracking-widest
-        ${item.image ? "text-navy/60" : "text-navy/35"}
-      `}
+    font-mono text-xs tracking-widest
+    ${item.image ? "text-white/75" : "text-muted/60"}
+  `}
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
-
               <div className="flex flex-col gap-1">
                 <h3
                   className={`
-          text-xs font-semibold leading-5 sm:text-sm
-          ${item.image ? "text-white" : "text-text"}
-        `}
+      text-xs font-semibold leading-5 sm:text-sm
+      ${item.image ? "text-white" : "text-foreground"}
+    `}
                 >
                   {item.value}
                 </h3>
 
                 <p
                   className={`
-          text-xs leading-5
-          ${item.image ? "text-white/65" : "text-text/50"}
-        `}
+      text-xs leading-5
+      ${item.image ? "text-white/75" : "text-muted"}
+    `}
                 >
                   {item.label}
                 </p>

@@ -6,7 +6,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import * as THREE from "three";
-import { useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import type { MutableRefObject } from "react";
 
 import type { Locale } from "@/src/types/common";
@@ -145,19 +145,23 @@ function Blueprint() {
 }
 
 
-function BuildingScene({progress }: { progress: Progress }) {
+function BuildingScene({ progress }: { progress: Progress }) {
   return (
     <>
       <color attach="background" args={[C.paper]} />
 
       <ambientLight intensity={1.6} />
-
       <directionalLight position={[5, 9, 7]} intensity={1.2} />
 
-      <Environment preset="city" environmentIntensity={1} />
-
       <Blueprint />
-      <BuildingModel progress={progress} />
+
+      <Suspense  fallback={null}>
+        <Environment preset="city" environmentIntensity={1} />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <BuildingModel progress={progress} />
+      </Suspense>
 
       <OrbitControls
         makeDefault
