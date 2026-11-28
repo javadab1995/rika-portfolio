@@ -1,13 +1,14 @@
-
 # Rika | 3D Architectural Portfolio
 
-An interactive architectural portfolio website designed to showcase projects and professional work through immersive 3D visuals, smooth scrolling, and motion-driven interactions.
+An interactive architectural portfolio built to showcase architectural projects through immersive 3D visuals, scroll-driven animations, and modern web technologies.
+
+**[Live Demo](https://rezazaearkabeh.vercel.app)**
 
 ## Overview
 
-Rika is a portfolio website developed to present architectural projects through a modern and visually engaging digital experience.
+Rika is an architectural portfolio developed with Next.js and React. It combines interactive 3D scenes, smooth scrolling, and motion-driven interactions to create an engaging way to explore architectural work.
 
-The project focuses on combining 3D elements, scroll-based animations, and a responsive interface to create an immersive way of exploring architectural work.
+The project focuses on visual storytelling, responsive layouts, and an immersive browsing experience.
 
 ## Features
 
@@ -17,31 +18,36 @@ The project focuses on combining 3D elements, scroll-based animations, and a res
 - Responsive user interface
 - Modular React component architecture
 - Locally managed project content
-- Visual presentation of architectural projects
+- Bilingual interface
 
 ## Tech Stack
 
-- **Framework:** Next.js
-- **Library:** React
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS
-- **3D Rendering:** Three.js, React Three Fiber, React Three Drei
-- **Animations:** GSAP
-- **Smooth Scrolling:** Lenis
+**Core**
+- Next.js
+- React
+- TypeScript
+
+**Styling**
+- Tailwind CSS
+
+**3D & Animation**
+- Three.js
+- React Three Fiber
+- React Three Drei
+- GSAP
+- Lenis
 
 ## Project Status
 
 **In Development**
 
-The main frontend structure and interactive visual experience are being developed.
+The main frontend structure and interactive visual experience have been implemented. Some sections and final content integration are still in progress.
 
-Some sections and final content integration are pending the delivery of project materials from the client.
-
-## Content and Data
+## Content Management
 
 Project content is currently managed locally within the application.
 
-This approach follows the current project requirements. Database integration and external API connections are not part of the current implementation scope.
+Database integration and external API connections are outside the current implementation scope.
 
 ## Getting Started
 
@@ -78,21 +84,9 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-
-## Screenshots
-
-### Hero Section
-![Rika Hero](screenshots/hero.png)
-
-### 3D Scene
-![3D Scene](screenshots/3d-scene.png)
-
-### Responsive Design
-![Mobile View](screenshots/mobile.png)
-
-
 ## Author
 
 **Javad Abedini**
 
-GitHub: [@javadab1995](https://github.com/javadab1995)
+- GitHub: [@javadab1995](https://github.com/javadab1995)
+- Live Project: [Rika Portfolio](https://rezazaearkabeh.vercel.app)
