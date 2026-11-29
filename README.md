@@ -82,7 +82,18 @@ Run the development server:
 npm run dev
 ```
 
+
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Screenshots
+
+### Hero Section
+![Rika Hero](./screenshots/rika-hero.png)
+
+### 3D Experience
+![3D Scene](./screenshots/rika-3d-scene.png)
+
+
 
 ## Author
 
