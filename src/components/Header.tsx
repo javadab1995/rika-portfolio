@@ -29,7 +29,7 @@ export default function Header({ locale }: HeaderProps) {
         <div className="mx-auto flex h-20 px-6 2xl:px-0 max-w-7xl items-center justify-between">
           <button
             type="button"
-            className="md:hidden p-2 text-accent-light bg-navy rounded-md"
+            className="lg:hidden p-2 text-accent-light bg-navy rounded-md"
             onClick={toggleMobileMenu}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation"
