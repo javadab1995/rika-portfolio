@@ -392,12 +392,10 @@ export const fa = {
         links: [
           {
             label: "مقالات",
-            href: "/blog",
           },
 
           {
             label: "سؤالات متداول",
-            href: "/faq",
           },
         ],
       },
