@@ -48,10 +48,17 @@ export default async function LocaleLayout({
   const isFa = locale === "fa";
 
   return (
-    <div lang={locale} dir={isFa ? "rtl" : "ltr"} className={isFa ? "locale-fa" : "locale-en"}>
+    <>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `document.documentElement.lang="${locale}";document.documentElement.dir="${isFa ? "rtl" : "ltr"}";`,
+        }}
+      />
+      <div lang={locale} dir={isFa ? "rtl" : "ltr"} className={isFa ? "locale-fa" : "locale-en"}>
       <Header locale={locale} />
       <SmoothScroll>{children}</SmoothScroll>
       <Footer locale={locale} />
-    </div>
+      </div>
+    </>
   );
 }
