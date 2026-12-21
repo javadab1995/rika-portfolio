@@ -37,19 +37,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html suppressHydrationWarning>
+    <html>
       <body className={`${IranYekan.variable} ${RobotoMono.variable}`}>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(() => {
-              const locale = window.location.pathname.split("/")[1];
-              if (locale === "fa" || locale === "en") {
-                document.documentElement.lang = locale;
-                document.documentElement.dir = locale === "fa" ? "rtl" : "ltr";
-              }
-            })();`,
-          }}
-        />
         {children}
       </body>
     </html>
