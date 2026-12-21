@@ -2,7 +2,7 @@
 import type { Locale } from "@/src/types/common";
 import { getDictionary } from "@/src/lib/i18n";
 import { useScrollThreshold } from "@/src/hooks/useScroll";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Logo from "./Logo";
 import DesktopNav from "./DesktopNav";
 import ActionButtons from "./ActionButtons ";
@@ -17,7 +17,9 @@ export default function Header({ locale }: HeaderProps) {
   const isScrolled = useScrollThreshold(30);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+  const toggleMobileMenu = useCallback(() => {
+    setIsMobileMenuOpen((open) => !open);
+  }, []);
 
   return (
     <>
@@ -26,8 +28,12 @@ export default function Header({ locale }: HeaderProps) {
       >
         <div className="mx-auto flex h-20 px-6 2xl:px-0 max-w-7xl items-center justify-between">
           <button
+            type="button"
             className="md:hidden p-2 text-accent-light bg-navy rounded-md"
             onClick={toggleMobileMenu}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isMobileMenuOpen ? (locale === "fa" ? "بستن منو" : "Close menu") : (locale === "fa" ? "باز کردن منو" : "Open menu")}
           >
             {isMobileMenuOpen ? <X /> : <Menu />}
           </button>
