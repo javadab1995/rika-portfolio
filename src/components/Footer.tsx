@@ -35,17 +35,19 @@ export default function Footer({ locale }: HeaderProps) {
           <FooterColumn
             title={t.home.footer.company.title}
             links={t.home.footer.company.links}
-
+            locale={locale}
           />
 
           <FooterColumn
             title={t.home.footer.services.title}
             links={t.home.footer.services.links}
+            locale={locale}
           />
 
           <FooterColumn
             title={t.home.footer.resources.title}
             links={t.home.footer.resources.links}
+            locale={locale}
           />
 
           {/* Contact */}
@@ -58,14 +60,16 @@ export default function Footer({ locale }: HeaderProps) {
             <div className="mt-6 space-y-3 text-sm leading-5 text-accent-light/80">
               <Link
                 href={`mailto:${t.home.footer.contact.email}`}
-                className="block hover:text-accent"
+                dir="ltr"
+                className="block text-left hover:text-accent"
               >
                 {t.home.footer.contact.email}
               </Link>
 
               <Link
                 href={`tel:${t.home.footer.contact.phone}`}
-                className="block hover:text-accent"
+                dir="ltr"
+                className="block text-left hover:text-accent"
               >
                 {t.home.footer.contact.phone}
               </Link>
@@ -93,8 +97,10 @@ export default function Footer({ locale }: HeaderProps) {
 function FooterColumn({
   title,
   links,
+  locale,
 }: {
   title: string;
+  locale: Locale;
   links: readonly {
     label: string;
     href?: string;
@@ -108,7 +114,11 @@ function FooterColumn({
         {links.map((link) => (
           <li key={link.label}>
             <div className="text-sm text-accent-light/80 transition-colors hover:text-accent">
-              <Link href={link.href || "/" }>{link.label}</Link>
+              {link.href ? (
+                <Link href={`/${locale}${link.href.startsWith("/") ? link.href : `/${link.href}`}`}>{link.label}</Link>
+              ) : (
+                <span>{link.label}</span>
+              )}
             </div>
           </li>
         ))}
