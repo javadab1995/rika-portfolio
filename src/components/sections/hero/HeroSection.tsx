@@ -185,6 +185,11 @@ export default function HeroSection({ locale }: { locale: Locale }) {
 
   useGSAP(
     () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        progress.current = 1;
+        return;
+      }
+
       const section = sectionRef.current;
       if (!section) return;
 
@@ -209,12 +214,12 @@ export default function HeroSection({ locale }: { locale: Locale }) {
   );
 
   return (
-    <section ref={sectionRef} className="relative min-h-[260vh] bg-[#f7f5ef]">
-      <div className="sticky top-0 h-screen min-h-170 overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-[220vh] bg-[#f7f5ef] lg:min-h-[260vh]">
+      <div className="sticky top-0 h-screen min-h-[720px] overflow-hidden lg:min-h-170">
         {/* تصویرسازی محدود به سمت چپ؛ فضای مستقل برای متن */}
-        <div className="absolute inset-y-0 left-0 w-full lg:w-[58%]">
+        <div className="absolute inset-x-0 top-0 h-[44%] w-full lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[58%]">
           <Canvas
-            dpr={[1, 1.5]}
+            dpr={[1, 1.25]}
             camera={{
               position: [7.8, 9.2, 8.6],
               fov: 31,
@@ -233,7 +238,7 @@ export default function HeroSection({ locale }: { locale: Locale }) {
         </div>
 
         {/* متن در سمت راست و بیرون از محدوده اصلی تصویر */}
-        <div className="pointer-events-none relative z-10 flex h-full flex-col">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-[60%] flex-col bg-[#f7f5ef]/95 lg:relative lg:inset-auto lg:h-full lg:bg-transparent">
           <div className="pointer-events-auto ml-auto w-full lg:w-[44%]">
             <Hero locale={locale} />
           </div>
@@ -241,12 +246,12 @@ export default function HeroSection({ locale }: { locale: Locale }) {
          
         </div>
 
-        <div className="pointer-events-none absolute bottom-5 left-6 z-20 hidden items-center gap-3 text-[10px] tracking-[0.18em] text-[#777e7d] md:flex">
+        <div className="pointer-events-none absolute bottom-5 left-6 z-20 hidden items-center gap-3 text-[10px] tracking-[0.18em] text-[#777e7d] lg:flex">
           <span className="h-7 w-px bg-[#d5b06d]" />
           <span>SCROLL TO DRAW</span>
         </div>
 
-        <div className="pointer-events-none absolute bottom-5 right-6 z-20 text-[10px] tracking-[0.14em] text-[#777e7d]">
+        <div className="pointer-events-none absolute right-6 top-[39%] z-20 text-[9px] tracking-[0.1em] text-[#777e7d] lg:bottom-5 lg:top-auto lg:text-[10px] lg:tracking-[0.14em]">
           DRAG TO ROTATE
         </div>
       </div>

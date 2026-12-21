@@ -37,7 +37,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html>
+    <html lang="fa" dir="rtl">
       <body className={`${IranYekan.variable} ${RobotoMono.variable}`}>
         {children}
       </body>

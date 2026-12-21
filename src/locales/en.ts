@@ -380,12 +380,10 @@ export const en = {
         links: [
           {
             label: "Blog",
-            href: "/blog",
           },
 
           {
             label: "FAQs",
-            href: "/faq",
           },
         ],
       },
@@ -393,7 +391,7 @@ export const en = {
       contact: {
         title: "Contact",
 
-        email: "rezazaearkabeh@gmail.com",
+        email: "Reza.zaerkabeh@gmail.com",
         phone: "+989144914796",
 
         address: [" Emamm Street", "َAZ, Marand"],

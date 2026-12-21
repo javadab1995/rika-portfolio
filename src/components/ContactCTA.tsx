@@ -1,4 +1,5 @@
 ;
+import Link from "next/link";
 import { getDictionary } from "../lib/i18n";
 import { Locale } from "../types/common";
 type HeaderProps = {
@@ -22,47 +23,12 @@ export default function ContactCTA({ locale }: HeaderProps) {
             <p className="mt-1 text-xs ">{t.home.cta.description}</p>
           </div>
 
-          <form className="grid grid-cols-2 gap-3">
-            <input
-              type="text"
-              placeholder={t.home.cta.form.name}
-              className="h-12 rounded-md border border-border bg-surface-sec  px-4 text-xs outline-none "
-            />
-
-            <input
-              type="email"
-              placeholder={t.home.cta.form.email}
-              className="h-12 rounded-md  border border-border bg-surface-sec  px-4 text-xs outline-none "
-            />
-
-            <select
-              defaultValue=""
-              className="h-12 rounded-md   border border-border bg-surface-sec px-4 text-xs  outline-none"
-            >
-              <option value="" disabled>
-                {t.home.cta.form.projectType}
-              </option>
-
-              <option value="commercial">
-                {t.home.cta.form.projectTypes.commercial}
-              </option>
-
-              <option value="infrastructure">
-                {t.home.cta.form.projectTypes.infrastructure}
-              </option>
-
-              <option value="residential">
-                {t.home.cta.form.projectTypes.residential}
-              </option>
-            </select>
-
-            <button
-              type="submit"
-              className="h-12 rounded-md  border border-border bg-accent text-surface-sec px-2 text-xs font-medium  "
-            >
-              {t.home.cta.form.submit} 
-            </button>
-          </form>
+          <Link
+            href={`mailto:${t.contactPage.contactInfo.email.value}?subject=${encodeURIComponent(t.home.cta.title)}`}
+            className="inline-flex min-h-12 items-center justify-center rounded-md border border-border bg-accent px-5 py-3 text-center text-sm font-semibold text-navy-sec transition-colors hover:bg-navy hover:text-accent-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {t.home.cta.form.submit}
+          </Link>
         </div>
       </div>
     </section>
