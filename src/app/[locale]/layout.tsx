@@ -50,6 +50,7 @@ export default async function LocaleLayout({
   return (
     <>
       <script
+        id="locale-document-attributes"
         dangerouslySetInnerHTML={{
           __html: `document.documentElement.lang="${locale}";document.documentElement.dir="${isFa ? "rtl" : "ltr"}";`,
         }}
