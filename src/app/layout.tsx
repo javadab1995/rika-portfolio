@@ -25,8 +25,9 @@ const RobotoMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Rika Portfolio",
-  description: "Personal portfolio",
+  metadataBase: new URL("https://rezazaearkabeh.vercel.app"),
+  title: { default: "Rika | Structural Engineering Portfolio", template: "%s | Rika" },
+  description: "Rika portfolio: structural engineering, consulting, project management, and professional credentials.",
 
   icons: {
     icon: "/favicon/favicon.ico",
