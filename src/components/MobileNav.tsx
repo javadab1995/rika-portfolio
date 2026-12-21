@@ -48,6 +48,7 @@ export default function MobileNav({
 
   return (
     <div
+      id="mobile-navigation"
       aria-hidden={!isOpen}
       className={`
         fixed inset-0 z-999 lg:hidden
