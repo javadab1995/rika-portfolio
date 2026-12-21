@@ -185,6 +185,11 @@ export default function HeroSection({ locale }: { locale: Locale }) {
 
   useGSAP(
     () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        progress.current = 1;
+        return;
+      }
+
       const section = sectionRef.current;
       if (!section) return;
 
@@ -210,11 +215,11 @@ export default function HeroSection({ locale }: { locale: Locale }) {
 
   return (
     <section ref={sectionRef} className="relative min-h-[220vh] bg-[#f7f5ef] lg:min-h-[260vh]">
-      <div className="sticky top-0 h-screen min-h-[720px] overflow-hidden lg:min-h-170">
+      <div className="sticky top-0 relative h-screen min-h-[720px] overflow-hidden lg:min-h-170">
         {/* تصویرسازی محدود به سمت چپ؛ فضای مستقل برای متن */}
         <div className="absolute inset-x-0 top-0 h-[44%] w-full lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[58%]">
           <Canvas
-            dpr={typeof window !== "undefined" && window.innerWidth < 768 ? [1, 1.15] : [1, 1.5]}
+            dpr={[1, 1.25]}
             camera={{
               position: [7.8, 9.2, 8.6],
               fov: 31,
