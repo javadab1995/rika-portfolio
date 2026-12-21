@@ -42,15 +42,13 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
 
-  console.log("CURRENT LOCALE:", locale);
-
   if (!isValidLocale(locale)) {
     notFound();
   }
   const isFa = locale === "fa";
 
   return (
-    <div lang={locale} dir={isFa ? "rtl" : "ltr"}>
+    <div lang={locale} dir={isFa ? "rtl" : "ltr"} className={isFa ? "locale-fa" : "locale-en"}>
       <Header locale={locale} />
       <SmoothScroll>{children}</SmoothScroll>
       <Footer locale={locale} />
