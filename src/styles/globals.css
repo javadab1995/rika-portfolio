@@ -79,17 +79,16 @@
   }
 }
 
-:root[dir="rtl"],
-html[lang="fa"] {
-  font-family: var(--font-fa), sans-serif;
-}
-
 body {
   font-family: var(--font-sans);
 }
 
-html[lang="fa"] body {
+.locale-fa {
   font-family: var(--font-fa), sans-serif;
+}
+
+.locale-en {
+  font-family: var(--font-en), sans-serif;
 }
 
 html.lenis,
